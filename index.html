@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Happy Chocolate Day</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#2a0a10;
+      --bg2:#3b0b15;
+      --cream:#fff7fb;
+      --pink1:#fff0f6;
+      --pink2:#ffd1e0;
+      --pink3:#ffb3cf;
+      --pink4:#ff9fc0;
+
+      --shadow: 0 22px 70px rgba(0,0,0,.48);
+      --shadow2: 0 16px 46px rgba(0,0,0,.38);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Nunito, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(1100px 700px at 50% 20%, rgba(255, 140, 180, .10), transparent 55%),
+        radial-gradient(900px 600px at 20% 70%, rgba(255, 200, 120, .08), transparent 58%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* soft hearts corners */
+    .frame-bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.32;
+      background-repeat:no-repeat;
+      background-size: 260px auto, 260px auto, 260px auto, 260px auto;
+      background-position:
+        -40px -40px,
+        calc(100% + 40px) -40px,
+        -40px calc(100% + 40px),
+        calc(100% + 40px) calc(100% + 40px);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='5'%3E%3Cpath d='M110 70c-25-25-65 0-65 35 0 65 65 95 65 95s65-30 65-95c0-35-40-60-65-35z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='5'%3E%3Cpath d='M110 70c-25-25-65 0-65 35 0 65 65 95 65 95s65-30 65-95c0-35-40-60-65-35z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='5'%3E%3Cpath d='M110 70c-25-25-65 0-65 35 0 65 65 95 65 95s65-30 65-95c0-35-40-60-65-35z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.55)' stroke-width='5'%3E%3Cpath d='M110 70c-25-25-65 0-65 35 0 65 65 95 65 95s65-30 65-95c0-35-40-60-65-35z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding: 36px 14px 52px;
+      position:relative;
+      z-index:1;
+    }
+
+    .title{
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(40px, 9vw, 78px);
+      margin: 10px 0 4px;
+      text-shadow: 0 12px 28px rgba(0,0,0,.45);
+      text-align:center;
+    }
+
+    .subtitle{
+      margin: 0 0 18px;
+      font-size: clamp(15px, 4vw, 22px);
+      opacity:.92;
+      text-shadow: 0 10px 20px rgba(0,0,0,.35);
+      text-align:center;
+      padding: 0 8px;
+    }
+
+    .stage{
+      width:min(980px, 100%);
+      display:grid;
+      place-items:center;
+    }
+
+    .panel{
+      width:min(780px, 100%);
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* ===== Screen 1 ===== */
+    .giftWrap{ padding: 14px; }
+
+    .giftScene{
+      width:min(640px, 100%);
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+      position:relative;
+      perspective: 1100px;
+      perspective-origin: 50% 40%;
+    }
+
+    .boxBase{
+      position:absolute;
+      inset: 6% 6% 10% 6%;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #6b0f1b 0%, #3a0710 100%);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 30px 80px rgba(0,0,0,.52);
+      overflow:hidden;
+    }
+    .boxBase::before{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      background:
+        radial-gradient(closest-side at 30% 25%, rgba(255,255,255,.12), transparent 62%),
+        radial-gradient(closest-side at 70% 70%, rgba(255,255,255,.06), transparent 68%);
+      transform: rotate(8deg);
+      pointer-events:none;
+    }
+
+    .boxLid{
+      position:absolute;
+      left: 6%;
+      right: 6%;
+      top: 2%;
+      height: 54%;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #7c1824 0%, #4a0a13 100%);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow2);
+      transform-origin: 50% 100%;
+      transform: rotateX(0deg) translateY(0);
+      transition: transform 900ms cubic-bezier(.2,.9,.12,1);
+      overflow:hidden;
+      z-index: 4;
+    }
+
+    .insideShadow{
+      position:absolute;
+      left: 6%;
+      right: 6%;
+      top: 12%;
+      bottom: 12%;
+      border-radius: 14px;
+      background: radial-gradient(closest-side at 50% 40%, rgba(0,0,0,.55), rgba(0,0,0,.2));
+      opacity: 0;
+      transition: opacity 650ms ease;
+      z-index: 2;
+      pointer-events:none;
+    }
+
+    .ribbonV, .ribbonH{
+      position:absolute;
+      background: linear-gradient(180deg, var(--pink1) 0%, var(--pink2) 40%, var(--pink3) 70%, var(--pink4) 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 18px 30px rgba(0,0,0,.20);
+      opacity:1;
+      transition: transform 800ms cubic-bezier(.2,.9,.12,1), opacity 500ms ease;
+      z-index: 5;
+    }
+    .ribbonV{ width: 18%; left: 41%; top: 0; bottom: 0; transform: translateY(0); }
+    .ribbonH{ height: 18%; top: 41%; left: 0; right: 0; transform: translateX(0); }
+
+    .realBow{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform: translate(-50%,-50%);
+      width: min(360px, 62vw);
+      z-index: 7;
+      cursor:pointer;
+      user-select:none;
+      filter: drop-shadow(0 22px 38px rgba(0,0,0,.45));
+      transition: transform 250ms ease, filter 250ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .realBow:active{ transform: translate(-50%,-50%) scale(.99); }
+
+    .giftBtns{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      margin-top: 14px;
+      padding-bottom: 6px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing:.2px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      transition: transform .14s ease, filter .14s ease;
+      box-shadow: 0 14px 30px rgba(0,0,0,.28);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btnPrimary{ background: linear-gradient(135deg, #ffd1e0, #ff9fbe); color:#4a0f18; }
+    .btnGhost{
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--cream);
+      box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    }
+
+    /* ✅ mobile: make buttons full width */
+    @media (max-width: 520px){
+      .giftBtns{ gap: 10px; }
+      .btn{ width: 100%; }
+      .giftWrap{ padding: 12px; }
+    }
+
+    .hint{ margin-top: 12px; opacity:.78; font-size: 13px; text-align:center; padding: 0 6px; }
+
+    /* opening state */
+    .opening .boxLid{ transform: rotateX(72deg) translateY(-8%); }
+    .opening .insideShadow{ opacity: 1; }
+    .opening .ribbonH{ transform: translateX(120%); opacity:0; }
+    .opening .ribbonV{ transform: translateY(120%); opacity:0; }
+    .opening .realBow{ transform: translate(-50%,-50%) scale(.92); opacity: .98; }
+
+    /* ===== Screen 2 ===== */
+    .boxPanel{ display:none; padding: 14px; }
+
+    .innerBox{
+      border-radius: 14px;
+      background: linear-gradient(180deg, #4a0a13, #2f070d);
+      border: 2px solid rgba(202,165,90,.45);
+      box-shadow: inset 0 0 0 10px rgba(0,0,0,.18), 0 25px 55px rgba(0,0,0,.45);
+      padding: 16px 14px;
+      position:relative;
+      overflow:hidden;
+      min-height: 360px;
+    }
+
+    /* ✅ Responsive grid: 2/3/4 columns automatically */
+    .chocoGrid{
+      position:relative;
+      display:grid;
+      grid-template-columns: repeat(4, 120px);
+      gap: 22px;
+      justify-content: center;
+      padding: 18px 10px 10px;
+      z-index:1;
+    }
+    @media (max-width: 760px){
+      .chocoGrid{ grid-template-columns: repeat(3, 110px); gap: 16px; }
+    }
+    @media (max-width: 420px){
+      .chocoGrid{ grid-template-columns: repeat(2, 120px); gap: 14px; }
+    }
+
+    .choco{
+      width: 120px;
+      height: 120px;
+      padding: 6px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      position: relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 760px){
+      .choco{ width: 110px; height: 110px; }
+    }
+    @media (max-width: 420px){
+      .choco{ width: 120px; height: 120px; }
+    }
+
+    .chocoImg{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display:block;
+      filter: drop-shadow(0 14px 24px rgba(0,0,0,.35));
+      transition: transform .16s ease, filter .16s ease;
+      transform: translateZ(0);
+    }
+
+    /* ✅ Real cut-out bite */
+    .bitten{
+      -webkit-mask-image: radial-gradient(circle 58px at 20px 20px, transparent 98%, #000 100%);
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-size: 100% 100%;
+      mask-image: radial-gradient(circle 58px at 20px 20px, transparent 98%, #000 100%);
+      mask-repeat: no-repeat;
+      mask-size: 100% 100%;
+    }
+    .bitten::after{
+      content:"";
+      position:absolute;
+      left: 42px;
+      top: 34px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      box-shadow:
+        18px 6px 0 rgba(255,255,255,.75),
+        10px 20px 0 rgba(255,255,255,.65),
+        26px 18px 0 rgba(255,255,255,.55);
+      opacity: .55;
+      pointer-events:none;
+    }
+
+    /* ===== POPUP (mobile safe) ===== */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 14px;
+      z-index: 20;
+    }
+
+    .modal{
+      width: min(860px, 100%);
+      max-height: 85vh;
+      overflow:auto;
+      border-radius: 22px;
+      transform: translateY(14px) scale(.98);
+      animation: pop 260ms cubic-bezier(.2,1.25,.2,1) forwards;
+    }
+    @keyframes pop{ to{ transform: translateY(0) scale(1); } }
+
+    .noteFrame{
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    /* Popup container */
+.note{
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.88));
+  color:#3b0b15;
+  padding: 28px 20px 24px;
+  text-align:center;
+}
+
+/* Main message */
+.quote{
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+
+  /* Balanced sizing for desktop + mobile */
+  font-size: clamp(22px, 5vw, 38px);
+
+  letter-spacing: .4px;
+  line-height: 1.3;
+  margin: 6px 0 12px;
+}
+
+/* Small line under quote */
+.small{
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, 3.2vw, 15px);
+
+  opacity: .75;
+  letter-spacing: .3px;
+}
+
+
+    .actions{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      margin-top: 18px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:1;
+    }
+
+    .btnSoft2{
+      background: linear-gradient(135deg, #ffe4ee, #ffd1e0);
+      color:#4a0f18;
+      border: 1px solid rgba(255,159,192,.45);
+      width: min(280px, 100%);
+    }
+
+    /* popup hearts */
+    .hearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heartFloat{
+      position:absolute;
+      bottom: -20px;
+      left: var(--x);
+      font-size: var(--s);
+      opacity: 0;
+      animation: floatUp 1200ms ease-out forwards;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.25));
+    }
+    @keyframes floatUp{
+      0%   { transform: translateY(0) scale(.8); opacity: 0; }
+      10%  { opacity: .95; }
+      100% { transform: translateY(calc(-1 * var(--dy))) scale(1.15); opacity: 0; }
+    }
+
+    /* particles on open */
+    .particles{ position:absolute; inset:0; pointer-events:none; z-index:50; }
+    .p{
+      position:absolute;
+      left: var(--x);
+      top: var(--y);
+      font-size: var(--s);
+      transform: translate(-50%,-50%) scale(.7);
+      opacity: 0;
+      animation: burst 900ms ease-out forwards;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.35));
+    }
+    @keyframes burst{
+      0%   { opacity:0; transform: translate(-50%,-50%) scale(.4); }
+      10%  { opacity:1; }
+      100% { opacity:0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.05); }
+    }
+    .sp{
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 0 0 6px rgba(255, 159, 192, .12);
+      animation: burst 900ms ease-out forwards;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="frame-bg" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <h1 class="title">Happy Chocolate Day</h1>
+    <p class="subtitle" id="subtitle">A sweet surprise for you</p>
+
+    <section class="stage">
+
+      <!-- SCREEN 1 -->
+      <div class="panel giftWrap" id="screenClosed">
+        <div class="giftScene" id="giftScene">
+          <div class="particles" id="particles"></div>
+
+          <div class="insideShadow"></div>
+          <div class="boxBase"></div>
+          <div class="boxLid"></div>
+
+          <div class="ribbonV"></div>
+          <div class="ribbonH"></div>
+
+          <img src="bow.png" class="realBow" id="bowBtn" alt="Bow">
+        </div>
+
+        <div class="giftBtns">
+          <button class="btn btnPrimary" id="openBtn">🎀 Open the gift for premium chocolates</button>
+          <button class="btn btnGhost" id="resetBtn">↺ Reset</button>
+        </div>
+
+        <div class="hint">Warning: Be careful, you might die out of sweetness ✨</div>
+      </div>
+
+      <!-- SCREEN 2 -->
+      <div class="panel boxPanel" id="screenOpen">
+        <div class="innerBox">
+          <div class="chocoGrid" id="grid"></div>
+        </div>
+
+        <div class="giftBtns" style="margin-top:14px">
+          <button class="btn btnGhost" id="backBtn">← Back to gift</button>
+          <button class="btn btnGhost" id="clearBitesBtn">↺ Clear bites</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- POPUP -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="noteFrame">
+        <div class="note">
+          <div class="hearts" id="modalHearts"></div>
+          <p class="quote" id="quoteText">“Happy Valentine’s Day.”</p>
+          <p class="small" id="smallText">Pick another chocolate</p>
+
+          <div class="actions">
+            <button class="btn btnSoft2" id="closeBtn">Pick another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Replace paths with your chocolate images
+    const chocolates = [
+      { id: "c1",  img: "biscuit.png",  msg: "You’re not just sweet…miru full-on Dairy Milk Silk level sweetness.♡"},
+      { id: "c2",  img: "cookie.png",  msg: "Are you cocoa? Because you just melted my heart.♡"},
+      { id: "c3",  img: "dark.png",  msg: "If na heart chocolate tho chesi unte, every time you say my name melt aipoyedhi.♡"},
+      { id: "c4",  img: "drizzle.png",  msg: "If sweetness had a face, it would look exactly like you♡"},
+      { id: "c5",  img: "macaron.png",  msg: "Mi sweetness chocolates laaga cavities ivvadhu, it just gives butterlies♡"},
+      { id: "c6",  img: "pink.png",  msg: "Miru gurtochinappudu prathisari oka chocolate techukoni unte, I’d own the whole factory by now.♡"},
+      { id: "c7",  img: "ribbon.png",  msg: "I don’t need dessert anymore… you already made my life sweet.♡"},
+      { id: "c8",  img: "rose.png",  msg: "You’re like a secret stash of chocolate… rare, precious.♡"},
+      { id: "c9",  img: "round.png",  msg: "Forget calories… you’re the only sweetness worth gaining.♡"},
+      { id: "c10", img: "sprinkle.png", msg: "I’d share my last piece of chocolate with you…because you're more sweeter! Ardam cheskodaniki time padtademo le.♡"},
+      { id: "c11", img: "square-rose.png", msg: "Miru okavela chocolate ayyi unte, you’d be the ‘keep it for myself’ kind.♡"},
+      { id: "c12", img: "square.png", msg: "Are you chocolate-covered strawberries? Because you’re classy, sweet, and way too addictive.♡"},
+    ];
+
+    // session-only bites
+    const bitten = {};
+    let activeId = null;
+    let isOpening = false;
+
+    const subtitle = document.getElementById("subtitle");
+    const screenClosed = document.getElementById("screenClosed");
+    const screenOpen = document.getElementById("screenOpen");
+    const giftScene = document.getElementById("giftScene");
+    const bowBtn = document.getElementById("bowBtn");
+    const openBtn = document.getElementById("openBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const grid = document.getElementById("grid");
+    const backBtn = document.getElementById("backBtn");
+    const clearBitesBtn = document.getElementById("clearBitesBtn");
+    const particles = document.getElementById("particles");
+    const overlay = document.getElementById("overlay");
+    const quoteText = document.getElementById("quoteText");
+    const smallText = document.getElementById("smallText");
+    const closeBtn = document.getElementById("closeBtn");
+    const modalHearts = document.getElementById("modalHearts");
+
+    renderGrid();
+    applyScreen("closed");
+
+    bowBtn.addEventListener("click", startOpen);
+    openBtn.addEventListener("click", startOpen);
+
+    resetBtn.addEventListener("click", () => {
+      isOpening = false;
+      giftScene.classList.remove("opening");
+      for (const k in bitten) delete bitten[k];
+      renderGrid();
+      applyScreen("closed");
+    });
+
+    backBtn.addEventListener("click", () => applyScreen("closed"));
+
+    clearBitesBtn.addEventListener("click", () => {
+      for (const k in bitten) delete bitten[k];
+      renderGrid();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      if (activeId) bitten[activeId] = true;
+      renderGrid();
+      hideModal();
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeBtn.click();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.style.display === "flex") closeBtn.click();
+    });
+
+    function applyScreen(which){
+      if (which === "closed"){
+        screenClosed.style.display = "block";
+        screenOpen.style.display = "none";
+        subtitle.textContent = "A sweet surprise for you";
+      } else {
+        screenClosed.style.display = "none";
+        screenOpen.style.display = "block";
+        subtitle.textContent = "Pick a chocolate for a sweet secret…♡";
+      }
+    }
+
+    function startOpen(){
+      if (isOpening) return;
+      isOpening = true;
+
+      giftScene.classList.add("opening");
+      const rect = giftScene.getBoundingClientRect();
+      burstParticles(rect.width * 0.5, rect.height * 0.52);
+
+      setTimeout(() => applyScreen("open"), 980);
+    }
+
+    function burstParticles(x, y){
+      particles.innerHTML = "";
+      const emojis = ["✨","💖","💘","🌟","💕","💗"];
+      for (let i = 0; i < 18; i++){
+        const el = document.createElement("div");
+        el.className = "p";
+        el.style.setProperty("--x", x + "px");
+        el.style.setProperty("--y", y + "px");
+        el.style.setProperty("--dx", rand(-220, 220) + "px");
+        el.style.setProperty("--dy", rand(-200, 200) + "px");
+        el.style.setProperty("--s", rand(14, 24) + "px");
+        el.textContent = emojis[i % emojis.length];
+        particles.appendChild(el);
+      }
+      for (let i = 0; i < 14; i++){
+        const sp = document.createElement("div");
+        sp.className = "p sp";
+        sp.style.setProperty("--x", x + "px");
+        sp.style.setProperty("--y", y + "px");
+        sp.style.setProperty("--dx", rand(-240, 240) + "px");
+        sp.style.setProperty("--dy", rand(-220, 220) + "px");
+        sp.style.setProperty("--s", "8px");
+        particles.appendChild(sp);
+      }
+      setTimeout(() => { particles.innerHTML = ""; }, 1100);
+    }
+
+    function renderGrid(){
+      grid.innerHTML = "";
+      chocolates.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choco";
+
+        const img = document.createElement("img");
+        img.className = "chocoImg";
+        img.src = c.img;
+        img.alt = "Chocolate";
+
+        btn.appendChild(img);
+
+        if (bitten[c.id]) btn.classList.add("bitten");
+
+        btn.addEventListener("click", () => openChocolate(c.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function openChocolate(id){
+      activeId = id;
+      const c = chocolates.find(x => x.id === id);
+      quoteText.textContent = `“${c?.msg || "Happy Valentine’s Day"}”`;
+      smallText.textContent = c?.sub || "";
+      showModal();
+    }
+
+    function showModal(){
+      overlay.style.display = "flex";
+      burstModalHearts();
+    }
+
+    function hideModal(){
+      overlay.style.display = "none";
+      activeId = null;
+    }
+
+    function burstModalHearts(){
+      modalHearts.innerHTML = "";
+      const hearts = ["💗","💖","💕","💘","💞","💓"];
+      for (let i = 0; i < 14; i++){
+        const h = document.createElement("div");
+        h.className = "heartFloat";
+        h.textContent = hearts[i % hearts.length];
+        h.style.setProperty("--x", (10 + Math.random() * 80) + "%");
+        h.style.setProperty("--dy", (180 + Math.random() * 220) + "px");
+        h.style.setProperty("--s", (16 + Math.random() * 18) + "px");
+        modalHearts.appendChild(h);
+      }
+      setTimeout(() => { modalHearts.innerHTML = ""; }, 1400);
+    }
+
+    function rand(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  </script>
+</body>
+</html>
